@@ -135,7 +135,7 @@ static int s302m_non_pcm_inspect(AVCodecContext *avctx, const uint8_t *buf, int 
 
         skip_bits(&gb, s->bits - 16);
 
-        data_type = ff_reverse[(uint8_t)get_bits(&gb, 5)] >> 3;
+        data_type = ff_reverse((uint8_t)get_bits(&gb, 5)) >> 3;
 
         if (s->non_pcm_data_type == -1) {
             s->non_pcm_data_type = data_type;
@@ -154,9 +154,9 @@ static int s302m_non_pcm_inspect(AVCodecContext *avctx, const uint8_t *buf, int 
 
         size = get_bits(&gb, s->bits);
 
-        length_code = ((ff_reverse[(uint8_t)((size & 0xFF)          )] << 16) |
-                       (ff_reverse[(uint8_t)((size & 0xFF00)   >> 8 )] << 8 ) |
-                       (ff_reverse[(uint8_t)((size & 0xFF0000) >> 16)]      ) ) >> (24 - s->non_pcm_bits);
+        length_code = ((ff_reverse((uint8_t)((size & 0xFF)          )) << 16) |
+                       (ff_reverse((uint8_t)((size & 0xFF00)   >> 8 )) << 8 ) |
+                       (ff_reverse((uint8_t)((size & 0xFF0000) >> 16))      ) ) >> (24 - s->non_pcm_bits);
 
         skip_bits(&gb, 4);
 
@@ -450,15 +450,15 @@ static int s302m_decode_frame(AVCodecContext *avctx, AVFrame *frame,
         for (; buf_size > 6; buf_size -= 7) {
             uint8_t b[6];
 
-            b[0] = (ff_reverse[buf[2]       ]      ) ;
-            b[1] = (ff_reverse[buf[1]       ]      ) ;
-            b[2] = (ff_reverse[buf[0]       ]      ) ;
-            b[3] = (ff_reverse[buf[6] & 0xf0] <<  4) |
-                   (ff_reverse[buf[5] & 0x0f] >>  4) ;
-            b[4] = (ff_reverse[buf[5] & 0xf0] <<  4) |
-                   (ff_reverse[buf[4] & 0x0f] >>  4) ;
-            b[5] = (ff_reverse[buf[4] & 0xf0] <<  4) |
-                   (ff_reverse[buf[3] & 0x0f] >>  4) ;
+            b[0] = (ff_reverse(buf[2]       )      ) ;
+            b[1] = (ff_reverse(buf[1]       )      ) ;
+            b[2] = (ff_reverse(buf[0]       )      ) ;
+            b[3] = (ff_reverse(buf[6] & 0xf0) <<  4) |
+                   (ff_reverse(buf[5] & 0x0f) >>  4) ;
+            b[4] = (ff_reverse(buf[5] & 0xf0) <<  4) |
+                   (ff_reverse(buf[4] & 0x0f) >>  4) ;
+            b[5] = (ff_reverse(buf[4] & 0xf0) <<  4) |
+                   (ff_reverse(buf[3] & 0x0f) >>  4) ;
 
             if (s->non_pcm_bits == 20) {
                 b[2] &= 0xf0;
@@ -489,16 +489,16 @@ static int s302m_decode_frame(AVCodecContext *avctx, AVFrame *frame,
         for (; buf_size > 5; buf_size -= 6) {
             uint8_t b[6];
 
-            b[0] = (ff_reverse[buf[2] & 0xf0] <<  4) |
-                   (ff_reverse[buf[1] & 0x0f] >>  4) ;
-            b[1] = (ff_reverse[buf[1] & 0xf0] <<  4) |
-                   (ff_reverse[buf[0] & 0x0f] >>  4) ;
-            b[2] = (ff_reverse[buf[0] & 0xf0] <<  4) ;
-            b[3] = (ff_reverse[buf[5] & 0xf0] <<  4) |
-                   (ff_reverse[buf[4] & 0x0f] >>  4) ;
-            b[4] = (ff_reverse[buf[4] & 0xf0] <<  4) |
-                   (ff_reverse[buf[3] & 0x0f] >>  4) ;
-            b[5] = (ff_reverse[buf[3] & 0xf0] <<  4) ;
+            b[0] = (ff_reverse(buf[2] & 0xf0) <<  4) |
+                   (ff_reverse(buf[1] & 0x0f) >>  4) ;
+            b[1] = (ff_reverse(buf[1] & 0xf0) <<  4) |
+                   (ff_reverse(buf[0] & 0x0f) >>  4) ;
+            b[2] = (ff_reverse(buf[0] & 0xf0) <<  4) ;
+            b[3] = (ff_reverse(buf[5] & 0xf0) <<  4) |
+                   (ff_reverse(buf[4] & 0x0f) >>  4) ;
+            b[4] = (ff_reverse(buf[4] & 0xf0) <<  4) |
+                   (ff_reverse(buf[3] & 0x0f) >>  4) ;
+            b[5] = (ff_reverse(buf[3] & 0xf0) <<  4) ;
 
             if (s->non_pcm_dec) {
                 for (int i = 0; i < 6; i++) {
@@ -527,12 +527,12 @@ static int s302m_decode_frame(AVCodecContext *avctx, AVFrame *frame,
         for (; buf_size > 4; buf_size -= 5) {
             uint8_t b[4];
 
-            b[0] = (ff_reverse[buf[1]       ]      ) ;
-            b[1] = (ff_reverse[buf[0]       ]      ) ;
-            b[2] = (ff_reverse[buf[4] & 0xf0] <<  4) |
-                   (ff_reverse[buf[3] & 0x0f] >>  4) ;
-            b[3] = (ff_reverse[buf[3] & 0xf0] <<  4) |
-                   (ff_reverse[buf[2] & 0x0f] >>  4) ;
+            b[0] = (ff_reverse(buf[1]       )      ) ;
+            b[1] = (ff_reverse(buf[0]       )      ) ;
+            b[2] = (ff_reverse(buf[4] & 0xf0) <<  4) |
+                   (ff_reverse(buf[3] & 0x0f) >>  4) ;
+            b[3] = (ff_reverse(buf[3] & 0xf0) <<  4) |
+                   (ff_reverse(buf[2] & 0x0f) >>  4) ;
 
             if (s->non_pcm_dec)
                 for (int i = 0; i < 4; i++)
