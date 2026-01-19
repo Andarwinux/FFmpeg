@@ -2076,7 +2076,7 @@ static int decode_dynamic_range(AACDecContext *ac, GetBitContext *gb, int cnt)
             mask = get_bits(gb, 8);
             /* The first of seven exclusion bits denotes the first channel. */
             if (ch < MAX_CHANNELS)
-                drc.channels &= ~((uint64_t)ff_reverse[mask & 0xfe] << ch);
+                drc.channels &= ~((uint64_t)ff_reverse(mask & 0xfe) << ch);
             ch += 7;
         } while ((mask & 1) && get_bits_count(gb) - start + 8 <= 8 * cnt);
     }
