@@ -64,7 +64,7 @@ static void pack(AVCodecContext *avctx, uint8_t *dst, const uint8_t *src,
         uint8_t *plane = dst + ch * nb_samples;
         for (int i = 0; i < nb_samples; i++) {
             const uint8_t byte = src[i * channels + ch];
-            plane[i] = reverse ? ff_reverse[byte] : byte;
+            plane[i] = reverse ? ff_reverse(byte) : byte;
         }
     }
 }
